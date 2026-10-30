@@ -1,0 +1,24 @@
+% !TeX program = xelatex
+% 从这里开始：修改 thesis-info.tex，再填写 chapters/ 中的章节。
+% 文经管法类：将 stem 改为 arts。草稿替代字体：添加 draftfonts。
+\documentclass[stem]{gpnu-thesis}
+\input{thesis-info}
+\begin{document}
+\thesisfrontmatter
+\thesiscover
+\thesisdeclaration
+\input{frontmatter/abstract-cn}
+\input{frontmatter/abstract-en}
+\tableofcontents
+\thesismainmatter
+\input{chapters/01-introduction}
+\input{chapters/02-method}
+\input{chapters/03-results}
+\input{chapters/04-conclusion}
+\thesisreferences
+\thesisunnumberedchapter{致谢}
+\input{backmatter/acknowledgements}
+\thesisappendices
+\input{backmatter/appendix-a}
+\input{backmatter/appendix-b}
+\end{document}

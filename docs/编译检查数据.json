@@ -1,0 +1,81 @@
+{
+  "main": {
+    "pages": 14,
+    "fonts": [
+      "CMEX10",
+      "CMMI12",
+      "CMMI8",
+      "CMR12",
+      "CMR6",
+      "CMR8",
+      "CMSY10",
+      "LMMono12-Regular-Identity-H",
+      "SFRM0600",
+      "SFRM0800",
+      "SimHei",
+      "SimSun",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT"
+    ],
+    "all_fonts_embedded": true,
+    "warnings": 0
+  },
+  "validation-arts": {
+    "pages": 13,
+    "fonts": [
+      "CMEX10",
+      "CMMI12",
+      "CMMI8",
+      "CMR12",
+      "CMR6",
+      "CMR8",
+      "CMSY10",
+      "LMMono12-Regular-Identity-H",
+      "SFRM0600",
+      "SFRM0800",
+      "SimHei",
+      "SimSun",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT"
+    ],
+    "all_fonts_embedded": true,
+    "warnings": 0
+  },
+  "validation-draft": {
+    "pages": 14,
+    "fonts": [
+      "CMEX10",
+      "CMMI12",
+      "CMMI8",
+      "CMR12",
+      "CMR6",
+      "CMR8",
+      "CMSY10",
+      "FandolHei-Bold-Identity-H",
+      "FandolHei-Regular-Identity-H",
+      "FandolSong-Regular-Identity-H",
+      "LMMono12-Regular-Identity-H",
+      "SFRM0600",
+      "SFRM0800",
+      "TeXGyreTermes-Bold-Identity-H",
+      "TeXGyreTermes-Regular-Identity-H"
+    ],
+    "all_fonts_embedded": true,
+    "warnings": 5
+  },
+  "validation-stress": {
+    "pages": 5,
+    "fonts": [
+      "CMR6",
+      "CMR8",
+      "SFRM0600",
+      "SFRM0800",
+      "SimHei",
+      "SimSun",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT"
+    ],
+    "all_fonts_embedded": true,
+    "warnings": 0
+  }
+}

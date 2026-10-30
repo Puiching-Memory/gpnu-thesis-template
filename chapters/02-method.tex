@@ -1,0 +1,26 @@
+\chapter{研究方法与系统设计}\label{chap:method}
+\section{总体方案}
+【填写方案设计及选择依据。】图\ref{fig:workflow}演示插图用法；实际写作时可将方框替换为 \verb|\includegraphics[width=.85\textwidth]{figures/your-figure.pdf}|。
+\begin{figure}[htbp]
+  \centering
+  \fbox{\parbox[c][24mm][c]{.85\textwidth}{\centering 输入数据\quad $\longrightarrow$\quad 处理方法\quad $\longrightarrow$\quad 输出结果}}
+  \figurenote{此图仅演示排版，请替换为自己的图}
+  \caption{研究流程示意}\label{fig:workflow}
+\end{figure}
+\section{理论模型}
+公式按章编号。例如均方误差定义为
+\begin{equation}\label{eq:mse}
+  \operatorname{MSE}=\frac{1}{N}\sum_{i=1}^{N}(x_i-\hat{x}_i)^2
+\end{equation}
+式中，$N$ 为样本数，$x_i$ 与 $\hat{x}_i$ 分别为真实值与估计值。式\eqref{eq:mse}仅为公式排版示例。
+\subsection{关键步骤}
+【填写算法步骤、实现细节或理论推导。】一般使用三级标题即可；若确有必要，第四、第五层可以采用下列列表。
+\begin{fourthlevel}
+  \item \fourthheading{第四层标题示例}
+    【填写说明。】
+    \begin{fifthlevel}
+      \item 第五层说明示例
+    \end{fifthlevel}
+\end{fourthlevel}
+\section{实现条件}
+【说明软硬件环境、数据来源、参数及复现步骤。】需要解释的名词可用页末注\footnote{此处演示小五号宋体、带圈阿拉伯数字页末注。}。
