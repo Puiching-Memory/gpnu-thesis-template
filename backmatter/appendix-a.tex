@@ -1,9 +1,9 @@
 \thesisappendix{补充推导与材料}\label{app:a}
-【附录为可选部分；没有附录时，在 main.tex 删除附录相关命令。】附录中的公式、图、表独立编号，例如式\eqref{eq:appendix}。
+【附录为可选部分；没有附录时，在 main.tex 删除附录相关命令。】附录中的公式、图、表独立编号，例如式\eqref{eq:appendix}与表\ref{tab:appendix}。
 \begin{equation}\label{eq:appendix}
   y=ax+b
 \end{equation}
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \caption{补充参数填写表}\label{tab:appendix}
   \begin{tabular}{lc}
@@ -11,3 +11,28 @@
     参数名称 & 待填写 \\ \bottomrule
   \end{tabular}
 \end{table}
+
+\ifgpnuarts\else
+理工类论文排版算法伪代码或核心代码时，可参考算法\ref{alg:appendix}与代码\ref{lst:appendix}；其余高频组件用法见仓库文档“理工常用组件范例”。
+
+\begin{algorithm}[H]
+  \caption{示例迭代求解算法}\label{alg:appendix}
+  \begin{algorithmic}[1]
+    \Require 样本集合 $D$，步长 $\eta$，最大迭代次数 $T$
+    \Ensure 优化参数 $\theta^*$
+    \State 初始化参数 $\theta^{(0)}$
+    \For{$t = 1$ to $T$}
+      \State 计算梯度 $g_t \gets \nabla L(\theta^{(t-1)}; D)$
+      \State 更新参数 $\theta^{(t)} \gets \theta^{(t-1)} - \eta g_t$
+    \EndFor
+    \State \Return $\theta^{(T)}$
+  \end{algorithmic}
+\end{algorithm}
+
+\begin{thesiscode}[language=Python,caption={核心指标计算代码片段},label={lst:appendix}]
+def compute_mse(y_true, y_pred):
+    # 计算预测值与真实值的均方误差
+    n = len(y_true)
+    return sum((a - b) ** 2 for a, b in zip(y_true, y_pred)) / n
+\end{thesiscode}
+\fi

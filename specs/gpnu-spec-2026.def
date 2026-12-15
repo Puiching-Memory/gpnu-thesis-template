@@ -147,4 +147,6 @@
   \ctexset{chapter={name={附录,},number=\Alph{chapter},format=\centering\heiti\bfseries\zihao{3},aftername=\quad}}
   \renewcommand\thefigure{\Alph{chapter}\arabic{figure}}
   \renewcommand\thetable{\Alph{chapter}\arabic{table}}
-  \renewcommand\theequation{\Alph{chapter}\arabic{equation}}}
+  \renewcommand\theequation{\Alph{chapter}\arabic{equation}}
+  \renewcommand\thealgorithm{\Alph{chapter}\arabic{algorithm}}
+  \renewcommand\thelstlisting{\Alph{chapter}\arabic{lstlisting}}}

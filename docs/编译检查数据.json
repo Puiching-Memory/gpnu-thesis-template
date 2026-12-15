@@ -9,7 +9,8 @@
       "frontmatter_roman_pages": ["I", "II", "III", "IV"],
       "mainmatter_pages": "1-9",
       "header_rule": true,
-      "even_header": "广东技术师范大学本科毕业论文"
+      "even_header": "广东技术师范大学本科毕业论文",
+      "verified_stem_components": ["subfigure (a)/(b)", "algorithm/algpseudocode", "thesiscode/listings", "thesislongtable"]
     },
     "2027-thesis-arts (docs/文科示例.pdf)": {
       "options": "year=2027,thesis,arts",

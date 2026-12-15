@@ -32,19 +32,20 @@
 | `draftfonts` | 开关项 | 缺少宋体/黑体/Times New Roman 时采用 Fandol 与 TeX Gyre Termes 草稿编译（**正式提交务必移除**） |
 | `duplexblank` | 开关项 | 仅 2027 模式按需启用：若需整本双面打印，在正文前自动补一页空白页对齐纸张正面 |
 
-> **如何开始使用**：点击仓库右上角 **Use this template** 创建自己的**私有仓库**（推荐，避免论文公开），或直接下载 Releases 压缩包。
+> **如何开始使用**：点击仓库右上角 **Use this template** 创建自己的**私有仓库**（推荐，避免论文公开），或点击 **Code → Download ZIP** 下载模板压缩包。
 
 ## 三步开始
 
-1. 在 `main.tex` 第 12 行按届别、论文/设计类型和学科类别调整 `\documentclass[...]{gpnu-thesis}`，并修改 `thesis-info.tex` 中的题目、学院全称、专业全称、姓名、学号、指导教师（双导师可启用 `supervisor-ext`）和日期。
+1. 在 `main.tex` 第 12 行按届别、论文/设计类型和学科类别调整 `\documentclass[...]{gpnu-thesis}`，并修改 `thesis-info.tex` 中的题目、学院全称（完整清单可查阅 [docs/学院全称参考表.md](docs/学院全称参考表.md)）、专业全称、姓名、学号、指导教师（双导师可启用 `supervisor-ext`）和日期。
 2. 填写 `frontmatter/abstract-cn.tex`、`frontmatter/abstract-en.tex`、`chapters/` 中的章节，以及 `backmatter/` 中的参考文献、致谢与附录。写作声明与使用授权说明（`frontmatter/declaration.tex`）会按所选年份自动套用学校对应届别的统一原文，无需手动改写。
-3. 使用 **XeLaTeX** 编译 `main.tex`：
-   - 推荐运行 `latexmk -xelatex main.tex`；
-   - Windows 可执行 `powershell -ExecutionPolicy Bypass -File .\build.ps1`；
-   - macOS/Linux 可执行 `sh build.sh`；
+3. 使用 **XeLaTeX** 或 **Tectonic** 编译 `main.tex`：
+   - Windows 可执行 `powershell -ExecutionPolicy Bypass -File .\build.ps1`（自动按 `latexmk` → `xelatex` → `tectonic` 检测，也支持 `-Engine tectonic` 指定引擎）；
+   - macOS/Linux 可执行 `sh build.sh`（同样自动检测三类引擎，支持 `sh build.sh tectonic`）；
+   - 手动运行 `latexmk -xelatex main.tex` 或轻量单文件引擎 `tectonic main.tex`；
+   - VS Code（LaTeX Workshop）已内置 `XeLaTeX (latexmk)`、`XeLaTeX x 3` 与 `Tectonic` 三套构建方案；
    - 在线平台（如 Overleaf）请将编译器设为 **XeLaTeX**、主文件设为 `main.tex`。
 
-建议使用包含完整中文支持的 TeX Live 或 MiKTeX（或 Tectonic 0.15+）。所需宏包：`ctex`、`fontspec`、`kvoptions`、`etoolbox`、`keyval`、`geometry`、`setspace`、`graphicx`、`amsmath`、`amssymb`、`booktabs`、`array`、`longtable`、`caption`、`enumitem`、`footmisc`、`fancyhdr`、`hyperref`、`bookmark`。无需 BibTeX 或 Biber。
+建议使用包含完整中文支持的 TeX Live、MiKTeX 或轻量级单文件编译器 **Tectonic 0.15+**（无需安装数 GB TeX Live，自动按需缓存宏包）。所需宏包：`ctex`、`fontspec`、`kvoptions`、`etoolbox`、`keyval`、`geometry`、`setspace`、`graphicx`、`amsmath`、`amssymb`、`booktabs`、`array`、`longtable`、`caption`、`subcaption`、`xcolor`、`listings`、`float`、`algpseudocode`、`enumitem`、`footmisc`、`fancyhdr`、`hyperref`、`bookmark`。无需 BibTeX 或 Biber。
 
 ## 字体要求
 
@@ -64,9 +65,12 @@
 | `backmatter/` | 参考文献（GB/T 7714—2025 示范）、致谢、可选附录 |
 | `assets/` | 2027 新版与 2026 旧版校徽校名图片 |
 | `supplementary/` | 外文资料译文填写骨架（按学院要求归档） |
+| `docs/学院全称参考表.md` | 广东技术师范大学全部教学单位现用全称与 2026 更名对照表 |
+| `docs/理工常用组件范例.md` | 并排子图、跨页续表、算法伪代码、代码清单与多行公式范例 |
 | `docs/年份格式差异总览.md` | 2024–2027 届全部排版与政策差异及新增年份扩展方法 |
 | `docs/specs/<年份>/` | 各届《要求对照与提交检查.md》与学校官方原始依据文件 |
 | `docs/编译验证.md` | 多年份、多模式实测编译与 PDF 校验记录 |
+| `LICENSE` | 本模板代码所采用的 MIT 开源协议 |
 
 ## 常用写作命令
 
@@ -78,6 +82,7 @@
     样本 A & 12.3 & 45.6 \\
   \end{thesislongtable}
   ```
+- **理工常用组件（并排子图 / 算法伪代码 / 代码清单）**：已预置 `subfigure`、`algorithm` + `algpseudocode`（按章编号 `算法X.X`）与黑白打印友好的 `thesiscode` 代码环境（按章编号 `代码X.X`），完整复制即用范例见 [docs/理工常用组件范例.md](docs/理工常用组件范例.md)。
 - **参考文献引用**：
   - 单篇引用：`\thesiscite{gbt7714}` → `^[1]`
   - 多篇引用：`\thesiscite{gbt7714,gbt7713}` → `^[1,2]`
@@ -91,6 +96,10 @@
   - **2027 届（`year=2027`）**：A4 纵向、100% 实际大小，**前置部分（封面、声明、中英文摘要、目录）单面打印，正文至附录双面长边翻转打印**。模板默认不在正文前插入空白页，既方便分两段打印，也避免知网 PDF 终稿出现多余空白页；若需整本双面打印，添加 `duplexblank` 选项即可。
   - **2026 届及以前（`year=2026`）**：A4 纵向、整本双面长边翻转打印，正文前按需自动补空白页对齐正面。
 - **签名与查重/AIGC**：声明与授权页打印后须由作者与导师用**黑色签字笔**手写签名；2027 届起全员须同时通过重复率检测（< 30%，优秀论文 ≤ 20%）与 AIGC 检测（AI 特征值 < 30%），依规使用 AI 工具须在研究方法或附录中如实披露。
-- **版本更新说明**：通过 GitHub 模板创建的私有仓库不会自动同步上游更新；若后续修复了 `.cls` 或新增了年份规范，只需从 Releases 下载最新 `gpnu-thesis.cls` 与 `specs/` 覆盖即可。
+- **版本更新说明**：通过 GitHub 模板创建的私有仓库不会自动同步上游更新；若后续修复了 `.cls` 或新增了年份规范，只需从本模板仓库拉取最新的 `gpnu-thesis.cls` 与 `specs/` 目录覆盖即可。
 
-本模板为非官方实现，提交前请对照对应年份的 `docs/specs/<年份>/要求对照与提交检查.md` 逐项核验，并以所在学院本届备案细则为准。
+## 开源协议与声明
+
+- 本模板的 LaTeX 源码、脚本与说明文档采用 [MIT License](LICENSE) 开源许可。
+- `assets/` 中的校徽校名图片及 `docs/specs/*/原始依据/` 中的规范与模板文件来源于广东技术师范大学官方公开材料，其版权与视觉标识权利归学校所有，本模板不主张相关权利。
+- 本模板为非官方实现，提交前请对照对应年份的 `docs/specs/<年份>/要求对照与提交检查.md` 逐项核验，并以所在学院本届备案细则为准。

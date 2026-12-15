@@ -1,7 +1,16 @@
 \thesisappendix{补充图示}
-【填写与正文密切相关且不宜放入正文的材料。】
+【填写与正文密切相关且不宜放入正文的材料。】图\ref{fig:appendix}演示并排子图排版，可在正文中以图\ref{fig:appendix-a}、图\ref{fig:appendix-b}分别引用分图。
 \begin{figure}[htbp]
   \centering
-  \fbox{\parbox[c][20mm][c]{.7\textwidth}{\centering 请替换为补充图示}}
-  \caption{补充材料示意}\label{fig:appendix}
+  \begin{subfigure}[b]{0.46\textwidth}
+    \centering
+    \fbox{\parbox[c][20mm][c]{0.9\linewidth}{\centering 请替换为分图（a）}}
+    \caption{方案对比 A}\label{fig:appendix-a}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.46\textwidth}
+    \centering
+    \fbox{\parbox[c][20mm][c]{0.9\linewidth}{\centering 请替换为分图（b）}}
+    \caption{方案对比 B}\label{fig:appendix-b}
+  \end{subfigure}
+  \caption{补充材料并排子图示意}\label{fig:appendix}
 \end{figure}

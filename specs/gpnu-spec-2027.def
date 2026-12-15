@@ -207,4 +207,6 @@
     format=\raggedright\heiti\bfseries\zihao{-3},beforeskip=23.4bp,afterskip=11.7bp,aftername=\quad,fixskip=true}}
   \renewcommand\thefigure{\Alph{chapter}.\arabic{figure}}
   \renewcommand\thetable{\Alph{chapter}.\arabic{table}}
-  \renewcommand\theequation{\Alph{chapter}.\arabic{equation}}}
+  \renewcommand\theequation{\Alph{chapter}.\arabic{equation}}
+  \renewcommand\thealgorithm{\Alph{chapter}.\arabic{algorithm}}
+  \renewcommand\thelstlisting{\Alph{chapter}.\arabic{lstlisting}}}

@@ -84,8 +84,8 @@
 \ifgpnudraftfonts
   \setCJKmainfont{FandolSong-Regular.otf}[Script=,BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
   \setCJKsansfont{FandolHei-Regular.otf}[Script=,BoldFont=FandolHei-Bold.otf]
-  \setCJKmonofont{FandolSong-Regular.otf}[Script=]
-  \setCJKfamilyfont{zhsong}{FandolSong-Regular.otf}[Script=]
+  \setCJKmonofont{FandolSong-Regular.otf}[Script=,BoldFont=FandolSong-Bold.otf]
+  \setCJKfamilyfont{zhsong}{FandolSong-Regular.otf}[Script=,BoldFont=FandolSong-Bold.otf]
   \setCJKfamilyfont{zhhei}{FandolHei-Regular.otf}[Script=,BoldFont=FandolHei-Bold.otf]
   \newfontfamily\gpnu@circledfont{FandolSong-Regular.otf}
   \setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
@@ -96,7 +96,7 @@
   \IfFontExistsTF{Times New Roman}{}{\ClassError{gpnu-thesis}{Required font Times New Roman not found}{Install licensed Times New Roman; or use draftfonts for draft only.}}
   \setCJKmainfont{SimSun}[AutoFakeBold=2.5]
   \setCJKsansfont{SimHei}[AutoFakeBold=2.5]
-  \setCJKmonofont{SimSun}
+  \setCJKmonofont{SimSun}[AutoFakeBold=2.5]
   \setCJKfamilyfont{zhsong}{SimSun}[AutoFakeBold=2.5]
   \setCJKfamilyfont{zhhei}{SimHei}[AutoFakeBold=2.5]
   \newfontfamily\gpnu@circledfont{SimSun}
@@ -112,6 +112,11 @@
 \raggedbottom
 \RequirePackage{graphicx,amsmath,amssymb,booktabs,array,longtable}
 \RequirePackage{caption}
+\RequirePackage{subcaption}
+\RequirePackage{xcolor}
+\RequirePackage{listings}
+\RequirePackage{float}
+\RequirePackage{algpseudocode}
 \RequirePackage{enumitem}
 \RequirePackage[perpage,bottom]{footmisc}
 \RequirePackage{fancyhdr}
@@ -128,9 +133,48 @@
 \DeclareCaptionLabelSeparator{gpnuspace}{\hspace{0.6\ccwd}}
 \captionsetup{labelformat=gpnu,labelsep=gpnuspace,justification=centering,singlelinecheck=false}
 \captionsetup[figure]{font=gpnusong,position=bottom}
+\captionsetup[subfigure]{font=gpnusong,labelformat=simple,labelsep=space}
+\renewcommand\thesubfigure{(\alph{subfigure})}
 \captionsetup[table]{font=gpnuhei,position=top,aboveskip=23.4bp,belowskip=6bp}
 \AtBeginEnvironment{tabular}{\ifgpnubody\zihao{5}\songti\fi}
 \AtBeginEnvironment{longtable}{\zihao{5}\songti}
+
+% 理工高频组件：算法伪代码（三线横线样式，按章编号“算法X.X”）与代码清单（黑白打印友好，按章编号“代码X.X”）
+\floatstyle{ruled}
+\newfloat{algorithm}{htbp}{loa}[chapter]
+\floatname{algorithm}{算法}
+\renewcommand\thealgorithm{\arabic{chapter}.\arabic{algorithm}}
+\captionsetup[algorithm]{font=gpnuhei,labelformat=gpnu,labelsep=gpnuspace}
+\AtBeginEnvironment{algorithmic}{\zihao{5}\songti\setstretch{1.25}}
+\algrenewcommand\algorithmicrequire{\textbf{输入：}}
+\algrenewcommand\algorithmicensure{\textbf{输出：}}
+
+\renewcommand\lstlistingname{代码}
+\captionsetup[lstlisting]{font=gpnuhei,labelformat=gpnu,labelsep=gpnuspace,aboveskip=10bp,belowskip=4bp}
+\lstdefinestyle{gpnucode}{
+  basicstyle=\ttfamily\zihao{-5}\setstretch{1.15},
+  numbers=left,
+  numberstyle=\scriptsize\color{black!55},
+  numbersep=8pt,
+  xleftmargin=2em,
+  framexleftmargin=2em,
+  frame=tb,
+  framerule=0.8pt,
+  rulecolor=\color{black!75},
+  aboveskip=10bp,
+  belowskip=10bp,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=flexible,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=4,
+  captionpos=t,
+  keywordstyle=\bfseries,
+  commentstyle=\color{black!55},
+  stringstyle=\color{black!80}
+}
+\lstnewenvironment{thesiscode}[1][]{\lstset{style=gpnucode,#1}}{}
 
 % 页下注带圈阿拉伯数字：1-10 优先使用宋体原生 Unicode ①–⑩（可检索复制），缺字或超 10 自动回退 \textcircled
 \DeclareRobustCommand\gpnu@circlednum[1]{%
@@ -160,7 +204,7 @@
 % 论文元数据接口
 \newcommand\gpnu@title{请填写中文论文题目}
 \newcommand\gpnu@titleen{Please Enter the English Title}
-\newcommand\gpnu@college{集成电路与信息工程学院}
+\newcommand\gpnu@college{请填写学院全称}
 \newcommand\gpnu@major{请填写专业名称}
 \newcommand\gpnu@author{请填写姓名}
 \newcommand\gpnu@id{请填写学号}
@@ -259,6 +303,7 @@
 \input{\gpnu@specfile}
 
 \AtBeginDocument{%
+  \renewcommand\thelstlisting{\arabic{chapter}.\arabic{lstlisting}}%
   \ifgpnublind
     \hypersetup{pdftitle={\gpnu@title},pdfauthor={}}%
   \else
