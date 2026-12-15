@@ -41,8 +41,22 @@
     "2027-draftfonts": {
       "options": "year=2027,thesis,stem,draftfonts",
       "pages": 14,
-      "warnings": 5,
-      "note": "1 explicit DRAFT FONTS class warning + 4 Fandol fontspec Script notices; 0 layout warnings"
+      "warnings": 6,
+      "note": "1 explicit DRAFT FONTS class warning + 5 Fandol fontspec Script notices; 0 layout or missing-char warnings"
+    },
+    "2027-stress-typography": {
+      "options": "year=2027,thesis,stem",
+      "pages": 3,
+      "warnings": 0,
+      "verified": [
+        "native Unicode SimSun circled footnotes ①②③ (searchable/copyable)",
+        "zero CJKecglue before GB/T 7714-2025 type codes [S]/[J]/[M]/[EB/OL]/[PP/OL]/[DS/OL] + URL/CSTR line breaks",
+        "cover \\cline{2-2} wrapped long major with descenders gpqy",
+        "tight caption labels 图2.1 / 表3.1 / 表A.1 / 图B.1",
+        "fullwidth equation parentheses （1.1） and \\eqref",
+        "36-row thesislongtable cross-page header repeat with centered bold 续表1.1",
+        "exact Word 1.5x SimSun 23.4bp baseline skip (\\setstretch{1.625})"
+      ]
     },
     "2026-stem": {
       "options": "year=2026,stem",

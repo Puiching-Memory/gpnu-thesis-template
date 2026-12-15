@@ -13,6 +13,12 @@
   headheight=14bp,headsep=5.84bp,footskip=22.68bp,bindingoffset=0.5cm
 }
 
+% 1.1 正文 1.5 倍行距精确对齐 Word 宋体 1.5 倍行距（小四 12bp：ctex 默认基线 14.4bp × 1.625 = 23.4bp，每页约 30 行）
+\setstretch{1.625}
+
+% 1.2 公式编号与 \eqref 采用全角圆括号（符合 2027 规范“（1.1）”“（A.1）”“由式（1.1）可知”）
+\def\tagform@#1{\maketag@@@{{\songti（}\ignorespaces#1\unskip\@@italiccorr{\songti）}}}
+
 % 2. 三线表线宽（顶线、底线 1.5 磅，栏目线 0.75 磅）
 \setlength{\heavyrulewidth}{1.5pt}
 \setlength{\lightrulewidth}{0.75pt}
@@ -67,7 +73,7 @@
 }
 
 % 4. 封面（2027 届官方新版：无“题目：”标签，无冒号，论文/设计二选一不保留括号）
-\newcommand\gpnu@coverfield[1]{\underline{\makebox[82mm][c]{#1}}}
+%    使用表格底边线 \cline{2-2} 与居中换行列，兼容超长专业/双导师换行且不压英文下行字母
 \newcommand\gpnu@coverlabeltwo[2]{\makebox[4\ccwd][s]{#1\hfill #2}}
 \newcommand\gpnu@coverlabel[1]{\makebox[4\ccwd][c]{#1}}
 \newcommand\thesiscover{%
@@ -88,14 +94,14 @@
       {\setstretch{1.5}\zihao{-2}\gpnu@titleen\par}
     \end{minipage}\par
     \vfill
-    {\heiti\zihao{-3}\renewcommand\arraystretch{1.95}%
-    \begin{tabular}{@{}r@{\hspace{5mm}}l@{}}
-      \gpnu@coverlabeltwo{学}{院} & \gpnu@coverfield{\gpnu@maybeblind{\gpnu@college}}\\
-      \gpnu@coverlabeltwo{专}{业} & \gpnu@coverfield{\gpnu@maybeblind{\gpnu@major}}\\
-      \gpnu@coverlabeltwo{姓}{名} & \gpnu@coverfield{\gpnu@maybeblind{\gpnu@author}}\\
-      \gpnu@coverlabeltwo{学}{号} & \gpnu@coverfield{\gpnu@maybeblind{\gpnu@id}}\\
-      \gpnu@coverlabel{指导教师} & \gpnu@coverfield{\gpnu@maybeblind{\gpnu@fullsupervisor}}\\
-      \gpnu@coverlabeltwo{日}{期} & \gpnu@coverfield{\gpnu@date}
+    {\heiti\zihao{-3}\renewcommand\arraystretch{1.0}\setlength\arrayrulewidth{0.5pt}\setlength\extrarowheight{4pt}%
+    \begin{tabular}{@{}r@{\hspace{5mm}}>{\centering\arraybackslash}b{82mm}@{}}
+      \rule{0pt}{10.5mm}\gpnu@coverlabeltwo{学}{院} & \gpnu@maybeblind{\gpnu@college}\\[3pt]\cline{2-2}
+      \rule{0pt}{10.5mm}\gpnu@coverlabeltwo{专}{业} & \gpnu@maybeblind{\gpnu@major}\\[3pt]\cline{2-2}
+      \rule{0pt}{10.5mm}\gpnu@coverlabeltwo{姓}{名} & \gpnu@maybeblind{\gpnu@author}\\[3pt]\cline{2-2}
+      \rule{0pt}{10.5mm}\gpnu@coverlabeltwo{学}{号} & \gpnu@maybeblind{\gpnu@id}\\[3pt]\cline{2-2}
+      \rule{0pt}{10.5mm}\gpnu@coverlabel{指导教师} & \gpnu@maybeblind{\gpnu@fullsupervisor}\\[3pt]\cline{2-2}
+      \rule{0pt}{10.5mm}\gpnu@coverlabeltwo{日}{期} & \gpnu@date\\[3pt]\cline{2-2}
     \end{tabular}}
     \vspace*{10mm}
   \end{center}

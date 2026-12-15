@@ -87,6 +87,7 @@
   \setCJKmonofont{FandolSong-Regular.otf}[Script=Default]
   \setCJKfamilyfont{zhsong}{FandolSong-Regular.otf}[Script=Default]
   \setCJKfamilyfont{zhhei}{FandolHei-Regular.otf}[Script=Default,BoldFont=FandolHei-Bold.otf]
+  \newfontfamily\gpnu@circledfont{FandolSong-Regular.otf}[Script=Default]
   \setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
   \ClassWarningNoLine{gpnu-thesis}{DRAFT FONTS: not the required SimSun/SimHei/Times New Roman}
 \else
@@ -98,6 +99,7 @@
   \setCJKmonofont{SimSun}
   \setCJKfamilyfont{zhsong}{SimSun}[AutoFakeBold=2.5]
   \setCJKfamilyfont{zhhei}{SimHei}[AutoFakeBold=2.5]
+  \newfontfamily\gpnu@circledfont{SimSun}
   \setmainfont{Times New Roman}
 \fi
 \providecommand\songti{\CJKfamily{zhsong}}
@@ -114,20 +116,41 @@
 \RequirePackage[perpage,bottom]{footmisc}
 \RequirePackage{fancyhdr}
 \RequirePackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\def\UrlBreaks{\do\/\do-\do.\do:\do_\do?\do&\do=}
 \RequirePackage{bookmark}
 \RequirePackage{keyval}
 
 % 通用图表与脚注基础设置（具体线宽、附录编号等可由各年份 spec 覆盖）
 \DeclareCaptionFont{gpnusong}{\songti\zihao{5}}
 \DeclareCaptionFont{gpnuhei}{\heiti\bfseries\zihao{5}}
-\captionsetup{labelsep=space,justification=centering,singlelinecheck=false}
+\DeclareCaptionLabelFormat{gpnu}{\begingroup\xeCJKsetup{CJKecglue={}}#1#2\endgroup}
+\DeclareCaptionLabelSeparator{gpnuspace}{\hspace{0.6\ccwd}}
+\captionsetup{labelformat=gpnu,labelsep=gpnuspace,justification=centering,singlelinecheck=false}
 \captionsetup[figure]{font=gpnusong,position=bottom}
 \captionsetup[table]{font=gpnuhei,position=top,aboveskip=23.4bp,belowskip=6bp}
 \AtBeginEnvironment{tabular}{\ifgpnubody\zihao{5}\songti\fi}
 \AtBeginEnvironment{longtable}{\zihao{5}\songti}
 
-\renewcommand\thefootnote{\begingroup\fontencoding{OT1}\fontfamily{cmr}\selectfont\textcircled{\arabic{footnote}}\endgroup}
+% 页下注带圈阿拉伯数字：1-10 优先使用宋体原生 Unicode ①–⑩（可检索复制），缺字或超 10 自动回退 \textcircled
+\DeclareRobustCommand\gpnu@circlednum[1]{%
+  \begingroup\gpnu@circledfont
+  \ifnum#1>0\relax\ifnum#1<11\relax
+    \iffontchar\font\numexpr"245F+#1\relax
+      \char\numexpr"245F+#1\relax
+    \else
+      \fontencoding{OT1}\fontfamily{cmr}\selectfont\textcircled{\number#1}%
+    \fi
+  \else
+    \fontencoding{OT1}\fontfamily{cmr}\selectfont\textcircled{\number#1}%
+  \fi\else
+    \fontencoding{OT1}\fontfamily{cmr}\selectfont\textcircled{\number#1}%
+  \fi
+  \endgroup
+}
+\renewcommand\thefootnote{\gpnu@circlednum{\arabic{footnote}}}
 \renewcommand\footnotelayout{\songti\zihao{-5}\setstretch{1}}
+\long\def\@makefntext#1{\parindent 1em\noindent\hb@xt@1.8em{\hss\@makefnmark\hspace{0.25em}}#1}
 \interfootnotelinepenalty=10000
 
 \renewcommand\thefigure{\arabic{chapter}.\arabic{figure}}
@@ -185,8 +208,12 @@
 \newcommand\thesisappendix[1]{\clearpage\chapter{#1}}
 
 % 顺序编码制参考文献基础命令（条目悬挂格式由各年份 spec 定义）
+% 局部关闭 xeCJK 自动中英间距，避免 [J]/[M]/[S]/[EB/OL] 及半角括号前出现多余空隙
 \newcounter{gpnubib}
-\newenvironment{thesisbibliography}{\par\setcounter{gpnubib}{0}\songti\zihao{-4}\setlength\parskip{0pt}}{\par}
+\newenvironment{thesisbibliography}{%
+  \par\setcounter{gpnubib}{0}\songti\zihao{-4}\setlength\parskip{0pt}%
+  \xeCJKsetup{CJKecglue={}}\sloppy
+}{\par}
 \newif\ifgpnu@citefirst
 \newcommand\gpnu@citeitem[1]{%
   \ifgpnu@citefirst\gpnu@citefirstfalse\else,\fi
@@ -205,6 +232,28 @@
 \newcommand\fourthheading[1]{{\heiti\bfseries\zihao{-4}#1}\par\ifdim\leftmargin=0pt\hspace*{2\ccwd}\fi\ignorespaces}
 \newcommand\tablenote[1]{\par\smallskip{\raggedright\songti\zihao{-5}注：#1\par}}
 \newcommand\figurenote[1]{\par{\centering\songti\zihao{-5}#1\par}}
+
+% 跨页三线长表环境：\begin{thesislongtable}{列格式}{表题}{标签}{表头行} ... \end{thesislongtable}
+% 首页显示“表X.X 表题”，续页自动重复表头并居中标注“续表X.X”（五号黑体加粗）
+\newenvironment{thesislongtable}[4]{%
+  \begingroup
+  \zihao{5}\songti
+  \setlength\LTcapwidth{\textwidth}%
+  \begin{longtable}{#1}%
+    \caption{#2}\label{#3}\\
+    \toprule #4 \\ \midrule
+    \endfirsthead
+    \multicolumn{\LT@cols}{c}{\heiti\bfseries\zihao{5}\begingroup\xeCJKsetup{CJKecglue={}}续表\thetable\endgroup}\\[6bp]
+    \toprule #4 \\ \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    \bottomrule
+    \endlastfoot
+}{%
+  \end{longtable}%
+  \endgroup
+}
 
 % 加载对应年份的规范定义文件
 \input{\gpnu@specfile}

@@ -42,8 +42,7 @@
   \setlength\parindent{2\ccwd}%
 }
 
-% 3. 封面（2019 版手册 / 2026 届 Word 示例）
-\newcommand\gpnu@coverfield[1]{\underline{\makebox[78mm][c]{#1}}}
+% 3. 封面（2019 版手册 / 2026 届 Word 示例；表格底边线 \cline{2-2} 支持长字段换行且不压字）
 \newcommand\thesiscover{%
   \begingroup\setstretch{1}
   \thispagestyle{empty}
@@ -61,14 +60,14 @@
       （英文）：&\gpnu@titleen
     \end{tabular}\par}
     \vspace{16mm}
-    {\zihao{4}\renewcommand\arraystretch{1.75}%
-    \begin{tabular}{rl}
-      院\quad\quad 别：&\gpnu@coverfield{\gpnu@maybeblind{\gpnu@college}}\\
-      专\quad\quad 业：&\gpnu@coverfield{\gpnu@maybeblind{\gpnu@major}}\\
-      姓\quad\quad 名：&\gpnu@coverfield{\gpnu@maybeblind{\gpnu@author}}\\
-      学\quad\quad 号：&\gpnu@coverfield{\gpnu@maybeblind{\gpnu@id}}\\
-      指导教师：&\gpnu@coverfield{\gpnu@maybeblind{\gpnu@fullsupervisor}}\\
-      日\quad\quad 期：&\gpnu@coverfield{\gpnu@date}
+    {\zihao{4}\renewcommand\arraystretch{1.0}\setlength\arrayrulewidth{0.5pt}\setlength\extrarowheight{3pt}%
+    \begin{tabular}{@{}r@{\hspace{3mm}}>{\centering\arraybackslash}b{78mm}@{}}
+      \rule{0pt}{8.5mm}院\quad\quad 别： & \gpnu@maybeblind{\gpnu@college}\\[2.5pt]\cline{2-2}
+      \rule{0pt}{8.5mm}专\quad\quad 业： & \gpnu@maybeblind{\gpnu@major}\\[2.5pt]\cline{2-2}
+      \rule{0pt}{8.5mm}姓\quad\quad 名： & \gpnu@maybeblind{\gpnu@author}\\[2.5pt]\cline{2-2}
+      \rule{0pt}{8.5mm}学\quad\quad 号： & \gpnu@maybeblind{\gpnu@id}\\[2.5pt]\cline{2-2}
+      \rule{0pt}{8.5mm}指导教师： & \gpnu@maybeblind{\gpnu@fullsupervisor}\\[2.5pt]\cline{2-2}
+      \rule{0pt}{8.5mm}日\quad\quad 期： & \gpnu@date\\[2.5pt]\cline{2-2}
     \end{tabular}}
   \end{center}\clearpage\endgroup
 }
