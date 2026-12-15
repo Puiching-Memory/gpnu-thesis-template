@@ -82,12 +82,12 @@
 \RequirePackage{fontspec}
 
 \ifgpnudraftfonts
-  \setCJKmainfont{FandolSong-Regular.otf}[Script=Default,BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
-  \setCJKsansfont{FandolHei-Regular.otf}[Script=Default,BoldFont=FandolHei-Bold.otf]
-  \setCJKmonofont{FandolSong-Regular.otf}[Script=Default]
-  \setCJKfamilyfont{zhsong}{FandolSong-Regular.otf}[Script=Default]
-  \setCJKfamilyfont{zhhei}{FandolHei-Regular.otf}[Script=Default,BoldFont=FandolHei-Bold.otf]
-  \newfontfamily\gpnu@circledfont{FandolSong-Regular.otf}[Script=Default]
+  \setCJKmainfont{FandolSong-Regular.otf}[Script=,BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+  \setCJKsansfont{FandolHei-Regular.otf}[Script=,BoldFont=FandolHei-Bold.otf]
+  \setCJKmonofont{FandolSong-Regular.otf}[Script=]
+  \setCJKfamilyfont{zhsong}{FandolSong-Regular.otf}[Script=]
+  \setCJKfamilyfont{zhhei}{FandolHei-Regular.otf}[Script=,BoldFont=FandolHei-Bold.otf]
+  \newfontfamily\gpnu@circledfont{FandolSong-Regular.otf}
   \setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
   \ClassWarningNoLine{gpnu-thesis}{DRAFT FONTS: not the required SimSun/SimHei/Times New Roman}
 \else

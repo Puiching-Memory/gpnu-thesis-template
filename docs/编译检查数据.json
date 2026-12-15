@@ -41,8 +41,8 @@
     "2027-draftfonts": {
       "options": "year=2027,thesis,stem,draftfonts",
       "pages": 14,
-      "warnings": 6,
-      "note": "1 explicit DRAFT FONTS class warning + 5 Fandol fontspec Script notices; 0 layout or missing-char warnings"
+      "warnings": 1,
+      "note": "1 intentional DRAFT FONTS class warning only; 0 fontspec, layout, or missing-char warnings"
     },
     "2027-stress-typography": {
       "options": "year=2027,thesis,stem",
