@@ -15,6 +15,7 @@
 \DeclareBoolOption{blind}
 \DeclareBoolOption{draftfonts}
 \DeclareBoolOption{duplexblank}
+\DeclareBoolOption{manualbib}
 
 % 年份与类型快捷选项
 \DeclareVoidOption{2024}{\def\gpnu@opt@year{2024}}
@@ -26,7 +27,7 @@
 
 \DeclareDefaultOption{%
   \ClassError{gpnu-thesis}{Unknown option '\CurrentOption'}{%
-    Valid options: year=2027|2026|2025|2024, thesis|design, stem|arts, blind, draftfonts, duplexblank.}%
+    Valid options: year=2027|2026|2025|2024, thesis|design, stem|arts, blind, draftfonts, duplexblank, manualbib.}%
 }
 \ProcessKeyvalOptions*
 
@@ -37,6 +38,8 @@
 \ifgpnu@opt@draftfonts\gpnudraftfontstrue\else\gpnudraftfontsfalse\fi
 \newif\ifgpnublind
 \ifgpnu@opt@blind\gpnublindtrue\else\gpnublindfalse\fi
+\newif\ifgpnumanualbib
+\ifgpnu@opt@manualbib\gpnumanualbibtrue\else\gpnumanualbibfalse\fi
 \newif\ifblind
 \ifgpnu@opt@blind\blindtrue\else\blindfalse\fi
 \newif\ifgpnu@design
@@ -120,6 +123,10 @@
 \RequirePackage{enumitem}
 \RequirePackage[perpage,bottom]{footmisc}
 \RequirePackage{fancyhdr}
+\ifgpnumanualbib\else
+  % 默认使用 BibTeX + gbt7714 v3.1.2（须在 hyperref 之前加载以支持引用跳转）
+  \RequirePackage[sort,compress,mincompress=3,bibpunct=half,convertpunct=false]{gbt7714}
+\fi
 \RequirePackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
 \urlstyle{same}
 \def\UrlBreaks{\do\/\do-\do.\do:\do_\do?\do&\do=}
@@ -241,7 +248,19 @@
 \newcommand\thesisunnumberedchapter[1]{\clearpage\phantomsection\addcontentsline{toc}{chapter}{#1}\gpnu@centerheading{#1}\@afterindenttrue\@afterheading}
 \newcommand\thesisdeclaration{\input{frontmatter/declaration}}
 \newcommand\thesisdefaultdeclaration{\gpnu@renderdeclaration}
-\newcommand\thesisreferences{\thesisunnumberedchapter{参考文献}\input{backmatter/references}}
+\newcommand\gpnu@bibstyle{gbt7714-2025-numeric}
+\ifgpnumanualbib
+  \newcommand\thesisreferences[1][backmatter/references]{\thesisunnumberedchapter{参考文献}\input{#1}}
+\else
+  \renewcommand\bibsection{\thesisunnumberedchapter{参考文献}}
+  \setlength\bibsep{0pt}
+  \renewcommand\bibfont{\songti\zihao{-4}\xeCJKsetup{CJKecglue={}}\hbadness=10000}
+  \newcommand\thesisreferences[1][backmatter/references]{%
+    \bibliographystyle{\gpnu@bibstyle}%
+    \bibliography{#1}%
+  }
+\fi
+\newcommand\thesismanualreferences[1][backmatter/references]{\thesisunnumberedchapter{参考文献}\input{#1}}
 \newcommand\thesisacknowledgements[1]{%
   \ifgpnublind
     % 校级抽检盲审要求：致谢环节不出现在评审论文中
@@ -251,7 +270,7 @@
 }
 \newcommand\thesisappendix[1]{\clearpage\chapter{#1}}
 
-% 顺序编码制参考文献基础命令（条目悬挂格式由各年份 spec 定义）
+% 顺序编码制参考文献基础命令（默认走 BibTeX + gbt7714，manualbib 模式走零依赖手工列表）
 % 局部关闭 xeCJK 自动中英间距，避免 [J]/[M]/[S]/[EB/OL] 及半角括号前出现多余空隙
 \newcounter{gpnubib}
 \newenvironment{thesisbibliography}{%
@@ -263,14 +282,20 @@
   \ifgpnu@citefirst\gpnu@citefirstfalse\else,\fi
   \ref{bib:#1}%
 }
-% 支持单篇 \thesiscite{k1}、多篇 \thesiscite{k1,k2}、带页码 \thesiscite[15-18]{k1}
-\newcommand\thesiscite[2][]{%
-  \textsuperscript{[\gpnu@citefirsttrue\forcsvlist{\gpnu@citeitem}{#2}]#1}%
-}
-% 连续序号区间 \thesisciterange{k1}{k3} -> [1-3]
-\newcommand\thesisciterange[2]{%
-  \textsuperscript{[\ref{bib:#1}-\ref{bib:#2}]}%
-}
+\ifgpnumanualbib
+  % 手工模式：支持单篇 \cite{k1} / \thesiscite{k1}、多篇与带页码引用
+  \newcommand\thesiscite[2][]{%
+    \textsuperscript{[\gpnu@citefirsttrue\forcsvlist{\gpnu@citeitem}{#2}]#1}%
+  }
+  \newcommand\thesisciterange[2]{%
+    \textsuperscript{[\ref{bib:#1}-\ref{bib:#2}]}%
+  }
+  \renewcommand\cite{\thesiscite}
+\else
+  % BibTeX 默认模式：\cite 原生支持排序、压缩 [1-3] 与页码 \cite[15]{k1}，同时兼容 \thesiscite
+  \newcommand\thesiscite[2][]{\ifstrempty{#1}{\cite{#2}}{\cite[#1]{#2}}}
+  \newcommand\thesisciterange[2]{\cite{#1,#2}}
+\fi
 
 % 第四层标题文字与图表注辅助命令
 \newcommand\fourthheading[1]{{\heiti\bfseries\zihao{-4}#1}\par\ifdim\leftmargin=0pt\hspace*{2\ccwd}\fi\ignorespaces}

@@ -31,21 +31,22 @@
 | `blind` | 开关项 | 校级抽检匿名模式：清空封面学院/专业/姓名/学号/导师与 PDF 作者、保留空白声明页、自动隐藏致谢；正文可用 `\blindhide[替代]{原文}` |
 | `draftfonts` | 开关项 | 缺少宋体/黑体/Times New Roman 时采用 Fandol 与 TeX Gyre Termes 草稿编译（**正式提交务必移除**） |
 | `duplexblank` | 开关项 | 仅 2027 模式按需启用：若需整本双面打印，在正文前自动补一页空白页对齐纸张正面 |
+| `manualbib` | 开关项 | 可选切回零 BibTeX 手工模式（直接维护 `backmatter/references.tex`）；默认使用 BibTeX + `backmatter/references.bib` |
 
 > **如何开始使用**：点击仓库右上角 **Use this template** 创建自己的**私有仓库**（推荐，避免论文公开），或点击 **Code → Download ZIP** 下载模板压缩包。
 
 ## 三步开始
 
 1. 在 `main.tex` 第 12 行按届别、论文/设计类型和学科类别调整 `\documentclass[...]{gpnu-thesis}`，并修改 `thesis-info.tex` 中的题目、学院全称（完整清单可查阅 [docs/学院全称参考表.md](docs/学院全称参考表.md)）、专业全称、姓名、学号、指导教师（双导师可启用 `supervisor-ext`）和日期。
-2. 填写 `frontmatter/abstract-cn.tex`、`frontmatter/abstract-en.tex`、`chapters/` 中的章节，以及 `backmatter/` 中的参考文献、致谢与附录。写作声明与使用授权说明（`frontmatter/declaration.tex`）会按所选年份自动套用学校对应届别的统一原文，无需手动改写。
+2. 填写 `frontmatter/abstract-cn.tex`、`frontmatter/abstract-en.tex`、`chapters/` 中的章节、`backmatter/references.bib`（可直接粘贴知网/Google Scholar/Zotero 导出的 BibTeX 条目）以及致谢与附录。写作声明与使用授权说明（`frontmatter/declaration.tex`）会按所选年份自动套用学校对应届别的统一原文，无需手动改写。
 3. 使用 **XeLaTeX** 或 **Tectonic** 编译 `main.tex`：
-   - Windows 可执行 `powershell -ExecutionPolicy Bypass -File .\build.ps1`（自动按 `latexmk` → `xelatex` → `tectonic` 检测，也支持 `-Engine tectonic` 指定引擎）；
+   - Windows 可执行 `powershell -ExecutionPolicy Bypass -File .\build.ps1`（自动按 `latexmk` → `xelatex`+`bibtex` → `tectonic` 检测，也支持 `-Engine tectonic` 指定引擎）；
    - macOS/Linux 可执行 `sh build.sh`（同样自动检测三类引擎，支持 `sh build.sh tectonic`）；
-   - 手动运行 `latexmk -xelatex main.tex` 或轻量单文件引擎 `tectonic main.tex`；
-   - VS Code（LaTeX Workshop）已内置 `XeLaTeX (latexmk)`、`XeLaTeX x 3` 与 `Tectonic` 三套构建方案；
+   - 手动运行 `latexmk -xelatex main.tex` 或轻量单文件引擎 `tectonic main.tex`（推荐 **Tectonic 0.17+**；0.15 及更早版本的内置 BibTeX 引擎存在已知缺陷，不建议用于默认 `.bib` 模式）；
+   - VS Code（LaTeX Workshop）已内置 `XeLaTeX (latexmk)`、`XeLaTeX -> BibTeX -> XeLaTeX x 2` 与 `Tectonic` 三套构建方案；
    - 在线平台（如 Overleaf）请将编译器设为 **XeLaTeX**、主文件设为 `main.tex`。
 
-建议使用包含完整中文支持的 TeX Live、MiKTeX 或轻量级单文件编译器 **Tectonic 0.15+**（无需安装数 GB TeX Live，自动按需缓存宏包）。所需宏包：`ctex`、`fontspec`、`kvoptions`、`etoolbox`、`keyval`、`geometry`、`setspace`、`graphicx`、`amsmath`、`amssymb`、`booktabs`、`array`、`longtable`、`caption`、`subcaption`、`xcolor`、`listings`、`float`、`algpseudocode`、`enumitem`、`footmisc`、`fancyhdr`、`hyperref`、`bookmark`。无需 BibTeX 或 Biber。
+建议使用包含完整中文支持的 TeX Live、MiKTeX 或轻量级单文件编译器 **Tectonic 0.17+**（无需安装数 GB TeX Live，自动按需缓存宏包并内置 BibTeX）。模板随包内置 `gbt7714 v3.1.2`（`gbt7714-2025-numeric.bst` 与 `gbt7714-2005-numeric.bst`），所需宏包：`ctex`、`fontspec`、`kvoptions`、`etoolbox`、`keyval`、`geometry`、`setspace`、`graphicx`、`amsmath`、`amssymb`、`booktabs`、`array`、`longtable`、`caption`、`subcaption`、`xcolor`、`listings`、`float`、`algpseudocode`、`enumitem`、`footmisc`、`fancyhdr`、`natbib`、`url`、`hyperref`、`bookmark`（如需零 BibTeX 编译，可启用 `manualbib` 类选项）。
 
 ## 字体要求
 
@@ -58,11 +59,12 @@
 | `main.tex` | 选择届别与选项、组织论文装订顺序 |
 | `thesis-info.tex` | 封面、页眉与双导师/密级等元数据 |
 | `gpnu-thesis.cls` | 核心类文件：选项解析、字体加载与通用接口 |
+| `gbt7714.sty`、`gbt7714-*-numeric.bst` | 随包附带的上游 `gbt7714 v3.1.2`（2025/2005 双版国标 BibTeX 样式） |
 | `specs/gpnu-spec-2027.def` | 2027 届起（2026 年新版《撰写规范与编排要求》）独立版式模块 |
 | `specs/gpnu-spec-2026.def` | 2024–2026 届（2019 版《毕业设计（论文）手册》）独立版式模块 |
 | `frontmatter/` | 声明授权入口（按年自动渲染）、中英文摘要 |
 | `chapters/` | 论文正文各章示例 |
-| `backmatter/` | 参考文献（GB/T 7714—2025 示范）、致谢、可选附录 |
+| `backmatter/` | 参考文献数据库 `references.bib`（默认 BibTeX，含 12 类示范）、手工备用 `references.tex`、致谢、可选附录 |
 | `assets/` | 2027 新版与 2026 旧版校徽校名图片 |
 | `supplementary/` | 外文资料译文填写骨架（按学院要求归档） |
 | `docs/学院全称参考表.md` | 广东技术师范大学全部教学单位现用全称与 2026 更名对照表 |
@@ -83,11 +85,12 @@
   \end{thesislongtable}
   ```
 - **理工常用组件（并排子图 / 算法伪代码 / 代码清单）**：已预置 `subfigure`、`algorithm` + `algpseudocode`（按章编号 `算法X.X`）与黑白打印友好的 `thesiscode` 代码环境（按章编号 `代码X.X`），完整复制即用范例见 [docs/理工常用组件范例.md](docs/理工常用组件范例.md)。
-- **参考文献引用**：
-  - 单篇引用：`\thesiscite{gbt7714}` → `^[1]`
-  - 多篇引用：`\thesiscite{gbt7714,gbt7713}` → `^[1,2]`
-  - 连续区间：`\thesisciterange{k1}{k3}` → `^[1-3]`
-  - 带页码引用（GB/T 7714—2025 直接引文要求）：`\thesiscite[15-18]{gbt7714}` → `^[1]15-18`
+- **参考文献引用（默认 BibTeX，自动按首次引用顺序排号与压缩）**：
+  - 将文献条目放入 `backmatter/references.bib`（支持从知网、Google Scholar、Zotero 直接导出 BibTeX），`year=2027` 自动套用 `gbt7714-2025-numeric`，`year=2026` 自动套用 `gbt7714-2005-numeric`；
+  - 单篇引用：`\cite{gbt7714}` → `^[1]`
+  - 多篇引用（自动排序，≥3 篇连续自动压缩）：`\cite{k1,k2}` → `^[1,2]`，`\cite{k1,k2,k3}` → `^[1-3]`
+  - 带页码引用（GB/T 7714—2025 直接引文要求）：`\cite[15-18]{gbt7714}` → `^[1]15-18`
+  - 行内引用：`\inlinecite{gbt7714}` → `[1]`；向下兼容旧命令 `\thesiscite`；若不想使用 BibTeX，添加 `manualbib` 类选项即可切回手工维护 `backmatter/references.tex`。
 - **盲审匿名脱敏**：启用 `blind` 选项后，封面与致谢自动脱敏；正文中涉及个人或指导教师姓名处可写作 `\blindhide[某某]{张三}`。
 
 ## 打印、查重与提交提醒
@@ -100,6 +103,7 @@
 
 ## 开源协议与声明
 
-- 本模板的 LaTeX 源码、脚本与说明文档采用 [MIT License](LICENSE) 开源许可。
+- 本模板自研的 LaTeX 类文件、规范模块、脚本与说明文档采用 [MIT License](LICENSE) 开源许可。
+- 随包附带的未修改上游文件 `gbt7714.sty`、`gbt7714-2025-numeric.bst` 与 `gbt7714-2005-numeric.bst` 来自 [zepinglee/gbt7714-bibtex-style](https://github.com/zepinglee/gbt7714-bibtex-style)（`v3.1.2`，Copyright © 2016–2026 Zeping Lee），遵循 [LPPL-1.3c](https://www.latex-project.org/lppl.txt) 许可协议。
 - `assets/` 中的校徽校名图片及 `docs/specs/*/原始依据/` 中的规范与模板文件来源于广东技术师范大学官方公开材料，其版权与视觉标识权利归学校所有，本模板不主张相关权利。
 - 本模板为非官方实现，提交前请对照对应年份的 `docs/specs/<年份>/要求对照与提交检查.md` 逐项核验，并以所在学院本届备案细则为准。

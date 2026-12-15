@@ -136,7 +136,11 @@
   \newenvironment{fifthlevel}{\begin{enumerate}[label=（\arabic*）,leftmargin=2\ccwd,labelsep=0pt,itemsep=0pt,parsep=0pt]}{\end{enumerate}}
 \fi
 
-% 8. 参考文献条目（GB/T 7714-2005；2019 版手册序号方括号后无额外空格）
+% 8. 参考文献条目（GB/T 7714-2005：默认 BibTeX 使用 gbt7714-2005-numeric；manualbib 兼容手工模式）
+\def\gpnu@bibstyle{gbt7714-2005-numeric}
+\ifgpnumanualbib\else
+  \renewcommand\bibpreamble{\setlength\labelsep{0pt}}
+\fi
 \newcommand\thesisbibitem[1]{%
   \par\refstepcounter{gpnubib}\label{bib:#1}%
   \noindent\hangindent=2em\hangafter=1\mbox{[\arabic{gpnubib}]}\ignorespaces

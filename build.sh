@@ -12,7 +12,7 @@ if [ "$ENGINE" = "auto" ]; then
     elif command -v tectonic >/dev/null 2>&1; then
         ENGINE="tectonic"
     else
-        printf '%s\n' 'No supported TeX engine found. Install TeX Live / MiKTeX (XeLaTeX) or Tectonic.' >&2
+        printf '%s\n' 'No supported TeX engine found. Install TeX Live / MiKTeX (XeLaTeX) or Tectonic 0.17+.' >&2
         exit 1
     fi
 fi
@@ -22,9 +22,17 @@ case "$ENGINE" in
         latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
         ;;
     xelatex)
-        for pass in 1 2 3; do
-            xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
-        done
+        xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+        if [ -f main.aux ] && grep -q '\\bibdata' main.aux; then
+            if command -v bibtex >/dev/null 2>&1; then
+                bibtex main
+            else
+                printf '%s\n' 'main.aux requires BibTeX, but bibtex was not found in PATH.' >&2
+                exit 1
+            fi
+        fi
+        xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+        xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
         ;;
     tectonic)
         tectonic main.tex

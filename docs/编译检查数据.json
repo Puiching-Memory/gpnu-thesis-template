@@ -1,6 +1,7 @@
 {
   "verified_date": "2026-12-15",
-  "engine": "Tectonic 0.15.0 (XeTeX/LaTeX, tlextras-2022.0r0)",
+  "engine": "Tectonic 0.17.0 (XeTeX/LaTeX + BibTeX)",
+  "bib_style_upstream": "zepinglee/gbt7714-bibtex-style v3.1.2 (LPPL-1.3c)",
   "variants": {
     "2027-thesis-stem (main.pdf)": {
       "options": "year=2027,thesis,stem",
@@ -58,6 +59,36 @@
         "36-row thesislongtable cross-page header repeat with centered bold 续表1.1",
         "exact Word 1.5x SimSun 23.4bp baseline skip (\\setstretch{1.625})"
       ]
+    },
+    "2027-manualbib": {
+      "options": "year=2027,thesis,stem,manualbib",
+      "pages": 14,
+      "warnings": 0,
+      "note": "Zero-BibTeX manual backmatter/references.tex backwards compatibility"
+    },
+    "2027-bibtex-12types-stress": {
+      "options": "year=2027,thesis,stem",
+      "bibstyle": "gbt7714-2025-numeric",
+      "pages": 2,
+      "warnings": 0,
+      "verified": [
+        "[1,2] multi-cite, [1]15-18 page locator, [3-5] compression, out-of-order sorting",
+        "All 12 GB/T 7714-2025 entry types including [S], [J/OL], [PP/OL], [DS/OL], Einstein A, DOI/CSTR"
+      ]
+    },
+    "2026-bibtex-12types-stress": {
+      "options": "year=2026,stem",
+      "bibstyle": "gbt7714-2005-numeric",
+      "pages": 2,
+      "warnings": 0,
+      "verified": [
+        "GB/T 7714-2005 uppercase surnames (EINSTEIN A), patent country prefix, zero labelsep"
+      ]
+    },
+    "2026-manualbib": {
+      "options": "year=2026,stem,manualbib",
+      "pages": 15,
+      "warnings": 0
     },
     "2026-stem": {
       "options": "year=2026,stem",

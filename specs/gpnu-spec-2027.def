@@ -194,7 +194,11 @@
   \newenvironment{fifthlevel}{\begin{enumerate}[label=（\arabic*）,leftmargin=0pt,labelindent=2\ccwd,itemindent=!,listparindent=2\ccwd,align=left,labelsep=0pt,itemsep=0pt,parsep=0pt,before=\setlength{\parindent}{2\ccwd}]}{\end{enumerate}}
 \fi
 
-% 9. 参考文献条目（GB/T 7714—2025：半角方括号，序号后空一个字符，回行与序号后文字对齐，条目间不空行）
+% 9. 参考文献条目（GB/T 7714—2025：默认 BibTeX 使用 gbt7714-2025-numeric；manualbib 兼容手工模式）
+\def\gpnu@bibstyle{gbt7714-2025-numeric}
+\ifgpnumanualbib\else
+  \renewcommand\bibpreamble{\setlength\labelsep{0.5em}}
+\fi
 \newcommand\thesisbibitem[1]{%
   \par\refstepcounter{gpnubib}\label{bib:#1}%
   \setbox0=\hbox{[\arabic{gpnubib}]\space}%
