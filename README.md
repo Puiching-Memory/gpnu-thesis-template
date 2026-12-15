@@ -101,7 +101,7 @@
 
 ### 环境与宏包
 
-推荐 TeX Live、MiKTeX 或 **Tectonic 0.17+**（注：Tectonic 0.15 及更早版本内置 BibTeX 存在已知缺陷，不建议用于默认 `.bib` 模式）。依赖宏包：`ctex`、`fontspec`、`kvoptions`、`etoolbox`、`keyval`、`geometry`、`setspace`、`graphicx`、`amsmath`、`amssymb`、`booktabs`、`array`、`longtable`、`caption`、`subcaption`、`xcolor`、`listings`、`float`、`algpseudocode`、`enumitem`、`footmisc`、`fancyhdr`、`natbib`、`url`、`hyperref`、`bookmark`。
+推荐 TeX Live、MiKTeX 或 **Tectonic 0.17+**（注：Tectonic 0.15 及更早版本内置 BibTeX 存在已知缺陷，不建议用于默认 `.bib` 模式）。依赖宏包：`ctex`、`fontspec`、`kvoptions`、`etoolbox`、`keyval`、`geometry`、`setspace`、`graphicx`、`amsmath`、`unicode-math`、`booktabs`、`array`、`longtable`、`caption`、`subcaption`、`xcolor`、`listings`、`float`、`algpseudocode`、`enumitem`、`footmisc`、`fancyhdr`、`natbib`、`url`、`hyperref`、`bookmark`。
 
 若后续上游修复了模板或新增了年份规范，只需从本仓库拉取最新的 `gpnu-thesis.cls` 与 `specs/` 覆盖即可。
 

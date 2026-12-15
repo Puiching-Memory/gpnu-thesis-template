@@ -98,7 +98,9 @@
 \RequirePackage{setspace}
 \setstretch{1.5}
 \raggedbottom
-\RequirePackage{graphicx,amsmath,amssymb,booktabs,array,longtable}
+\RequirePackage{graphicx,amsmath,booktabs,array,longtable}
+\RequirePackage{unicode-math}
+\setmathfont{texgyretermes-math.otf}
 \RequirePackage{caption}
 \RequirePackage{subcaption}
 \RequirePackage{xcolor}
