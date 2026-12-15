@@ -1,9 +1,9 @@
 % 广东技术师范大学本科毕业论文（设计）LaTeX 模板（非官方）
-% 支持按届别加载不同年份规范模块：
-%   year=2027（默认）：依据《本科毕业论文（设计）撰写规范与编排要求（2026年版）》（2027届起执行）
-%   year=2026（含 2025/2024）：依据《广东技术师范大学毕业设计（论文）手册》（2019年编印）
+% 采用按毕业届别可扩展的规范模块架构：
+%   默认加载 specs/gpnu-spec-2027.def（依据《本科毕业论文（设计）撰写规范与编排要求（2026年版）》，2027届起执行）
+%   后续届别新增 specs/gpnu-spec-<year>.def 后，传入 year=<year> 即可自动识别加载（详见 docs/扩展新届别规范指南.md）
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{gpnu-thesis}[2026/12/15 v2.0 GPNU undergraduate thesis (multi-year)]
+\ProvidesClass{gpnu-thesis}[2026/12/15 v2.1 GPNU undergraduate thesis (extensible spec)]
 
 \RequirePackage{kvoptions}
 \SetupKeyvalOptions{family=gpnu,prefix=gpnu@opt@}
@@ -17,17 +17,14 @@
 \DeclareBoolOption{duplexblank}
 \DeclareBoolOption{manualbib}
 
-% 年份与类型快捷选项
-\DeclareVoidOption{2024}{\def\gpnu@opt@year{2024}}
-\DeclareVoidOption{2025}{\def\gpnu@opt@year{2025}}
-\DeclareVoidOption{2026}{\def\gpnu@opt@year{2026}}
+% 年份与类型快捷选项（未来年份直接使用 year=2028 / year=2029 等键值即可，无需改动此处）
 \DeclareVoidOption{2027}{\def\gpnu@opt@year{2027}}
 \DeclareVoidOption{thesis}{\def\gpnu@opt@type{thesis}}
 \DeclareVoidOption{design}{\def\gpnu@opt@type{design}}
 
 \DeclareDefaultOption{%
   \ClassError{gpnu-thesis}{Unknown option '\CurrentOption'}{%
-    Valid options: year=2027|2026|2025|2024, thesis|design, stem|arts, blind, draftfonts, duplexblank, manualbib.}%
+    Valid options: year=<YYYY> (default 2027), thesis|design, stem|arts, blind, draftfonts, duplexblank, manualbib.}%
 }
 \ProcessKeyvalOptions*
 
@@ -59,26 +56,14 @@
 }
 \newcommand\gpnu@doclabel{\ifgpnu@design 本科毕业设计\else 本科毕业论文\fi}
 
-% 解析年份对应的规范文件（支持后续新增 specs/gpnu-spec-<year>.def 自动识别）
+% 解析年份对应的规范文件（自动发现 specs/gpnu-spec-<year>.def，便于后续届别无侵入二次开发）
 \newcommand\gpnu@year{\gpnu@opt@year}
 \IfFileExists{specs/gpnu-spec-\gpnu@opt@year.def}{%
   \edef\gpnu@specfile{specs/gpnu-spec-\gpnu@opt@year.def}%
   \edef\gpnu@specyear{\gpnu@opt@year}%
 }{%
-  \ifdefstring{\gpnu@opt@year}{2024}{%
-    \def\gpnu@specfile{specs/gpnu-spec-2026.def}%
-    \def\gpnu@specyear{2026}%
-    \ClassInfo{gpnu-thesis}{Year 2024 uses 2019 manual specification (specs/gpnu-spec-2026.def)}%
-  }{%
-    \ifdefstring{\gpnu@opt@year}{2025}{%
-      \def\gpnu@specfile{specs/gpnu-spec-2026.def}%
-      \def\gpnu@specyear{2026}%
-      \ClassInfo{gpnu-thesis}{Year 2025 uses 2019 manual specification (specs/gpnu-spec-2026.def)}%
-    }{%
-      \ClassError{gpnu-thesis}{Unsupported year '\gpnu@opt@year'}{%
-        Available specs: year=2027 (2026 edition), year=2026 (also 2025/2024, 2019 manual). Add specs/gpnu-spec-<year>.def to support a new year.}%
-    }%
-  }%
+  \ClassError{gpnu-thesis}{Specification file 'specs/gpnu-spec-\gpnu@opt@year.def' not found}{%
+    Use year=2027 (current baseline), or create specs/gpnu-spec-\gpnu@opt@year.def following docs/扩展新届别规范指南.md.}%
 }
 
 \LoadClass[UTF8,a4paper,twoside,openany,zihao=-4,fontset=none,linespread=1]{ctexbook}

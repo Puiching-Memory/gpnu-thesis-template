@@ -1,14 +1,14 @@
 % !TeX program = xelatex
-% 从这里开始：修改 thesis-info.tex，再填写 chapters/ 中的章节。
+% 从这里开始：修改 thesis-info.tex，再填写 chapters/ 与 backmatter/references.bib。
 %
 % 类选项说明：
-%   year=2027（默认）: 2026 年新版《撰写规范与编排要求》（2027 届起执行，GB/T 7714-2025）
-%   year=2026        : 2019 版《毕业设计（论文）手册》（适用于 2024–2026 届，GB/T 7714-2005）
-%   thesis | design  : 论文/设计二选一（2027 版封面与偶数页眉据实选择，不保留括号）
+%   year=2027（默认）: 加载 specs/gpnu-spec-2027.def（2026 年新版《撰写规范与编排要求》，2027 届起执行）
+%                      未来年份新增 specs/gpnu-spec-<year>.def 后传 year=<year> 即可自动扩展
+%   thesis | design  : 论文/设计二选一（封面与偶数页眉据实选择，不保留括号）
 %   stem   | arts    : 理工、外语类（数字编号）| 文经管法类（中文编号）
 %   blind            : 校级抽检匿名盲审模式（隐去封面个人信息与致谢）
 %   draftfonts       : 缺少宋体/黑体/Times New Roman 时的草稿替代字体（正式提交务必去掉）
-%   duplexblank      : 整本双面打印时，正文前自动补空白页对齐纸张正面（仅 2027 模式按需启用）
+%   duplexblank      : 整本双面打印时，正文前自动补空白页对齐纸张正面（按需启用）
 %   manualbib        : 切回零 BibTeX 手工维护 backmatter/references.tex（默认使用 BibTeX + backmatter/references.bib）
 \documentclass[year=2027,thesis,stem]{gpnu-thesis}
 \input{thesis-info}

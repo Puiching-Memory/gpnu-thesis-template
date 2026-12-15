@@ -46,20 +46,6 @@
       "warnings": 1,
       "note": "1 intentional DRAFT FONTS class warning only; 0 fontspec, layout, or missing-char warnings"
     },
-    "2027-stress-typography": {
-      "options": "year=2027,thesis,stem",
-      "pages": 3,
-      "warnings": 0,
-      "verified": [
-        "native Unicode SimSun circled footnotes ①②③ (searchable/copyable)",
-        "zero CJKecglue before GB/T 7714-2025 type codes [S]/[J]/[M]/[EB/OL]/[PP/OL]/[DS/OL] + URL/CSTR line breaks",
-        "cover \\cline{2-2} wrapped long major with descenders gpqy",
-        "tight caption labels 图2.1 / 表3.1 / 表A.1 / 图B.1",
-        "fullwidth equation parentheses （1.1） and \\eqref",
-        "36-row thesislongtable cross-page header repeat with centered bold 续表1.1",
-        "exact Word 1.5x SimSun 23.4bp baseline skip (\\setstretch{1.625})"
-      ]
-    },
     "2027-manualbib": {
       "options": "year=2027,thesis,stem,manualbib",
       "pages": 14,
@@ -76,37 +62,24 @@
         "All 12 GB/T 7714-2025 entry types including [S], [J/OL], [PP/OL], [DS/OL], Einstein A, DOI/CSTR"
       ]
     },
-    "2026-bibtex-12types-stress": {
-      "options": "year=2026,stem",
-      "bibstyle": "gbt7714-2005-numeric",
-      "pages": 2,
+    "2027-stress-typography": {
+      "options": "year=2027,thesis,stem",
+      "pages": 3,
       "warnings": 0,
       "verified": [
-        "GB/T 7714-2005 uppercase surnames (EINSTEIN A), patent country prefix, zero labelsep"
+        "native Unicode SimSun circled footnotes ①②③ (searchable/copyable)",
+        "cover \\cline{2-2} wrapped long major with descenders gpqy",
+        "tight caption labels 图2.1 / 表3.1 / 表A.1 / 图B.1",
+        "fullwidth equation parentheses （1.1） and \\eqref",
+        "36-row thesislongtable cross-page header repeat with centered bold 续表1.1",
+        "exact Word 1.5x SimSun 23.4bp baseline skip (\\setstretch{1.625})"
       ]
     },
-    "2026-manualbib": {
-      "options": "year=2026,stem,manualbib",
-      "pages": 15,
-      "warnings": 0
-    },
-    "2026-stem": {
-      "options": "year=2026,stem",
-      "pages": 15,
+    "2028-extensibility-smoke-test": {
+      "options": "year=2028,thesis,stem",
+      "pages": 14,
       "warnings": 0,
-      "header_rule": false,
-      "even_header": "广东技术师范大学本科毕业设计（论文）"
-    },
-    "2026-arts": {
-      "options": "year=2026,arts",
-      "pages": 13,
-      "warnings": 0
-    },
-    "2025-stem": {
-      "options": "year=2025,stem",
-      "pages": 15,
-      "warnings": 0,
-      "mapped_spec": "specs/gpnu-spec-2026.def"
+      "note": "Verified zero-modification auto-discovery of temporary specs/gpnu-spec-2028.def"
     }
   }
 }
