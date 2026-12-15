@@ -1,11 +1,34 @@
-% 手册明确要求 GB/T 7714-2005。此列表不依赖 BibTeX/Biber。
-% 按正文首次引用顺序维护条目；thesiscite 的键与 thesisbibitem 对应。
-% 每条末尾以句点结束，编号后不额外插空格。
+% 默认示例按 2027 届新版规范要求的 GB/T 7714—2025 著录；
+% 若使用 year=2026（2019 版手册），请按 GB/T 7714—2005 调整对应条目格式（如标准条目与西文作者姓全大写）。
+% 本列表不依赖 BibTeX/Biber；按正文首次引用顺序维护条目，\thesiscite 的键与 \thesisbibitem 一一对应。
+% 参考文献一般不少于 10 篇（艺术设计/实践类不少于 8 篇，优秀论文不少于 20 篇），近 5 年文献不少于 1/3。
 \begin{thesisbibliography}
-  \thesisbibitem{standard} 中华人民共和国国家质量监督检验检疫总局, 中国国家标准化管理委员会. 文后参考文献著录规则: GB/T 7714—2005[S]. 北京: 中国标准出版社, 2005.
-  % 以下仅为填写格式提示；用真实文献替换后再取消注释。
-  % \thesisbibitem{book} 作者. 书名[M]. 出版地: 出版社, 年份: 页码.
-  % \thesisbibitem{journal} 作者. 文章题名[J]. 期刊名, 年份, 卷(期): 起止页码.
-  % \thesisbibitem{degree} 作者. 学位论文题名[D]. 保存地: 保存单位, 年份.
-  % \thesisbibitem{web} 作者. 网页题名[EB/OL]. (发布日期)[引用日期]. URL.
+  \thesisbibitem{gbt7714} GB/T 7714—2025 信息与文献\ 参考文献著录规则[S].
+  \thesisbibitem{gbt7713} GB/T 7713.1—2025 信息与文献\ 编写规则\ 第1部分：学位论文[S].
+  % 以下为 GB/T 7714—2025 各类型填写格式提示；请用真实引用文献替换后再取消注释。
+  % 1. 期刊论文（西文人名姓首字母大写，不再全大写，3人以上列前3位加“, 等”或“, et al.”）：
+  % \thesisbibitem{journal-cn} 作者一, 作者二, 作者三, 等. 题名[J]. 刊名, 出版年, 卷(期): 起止页码.
+  % \thesisbibitem{journal-en} Einstein A, Bohr N, Curie M, et al. Title of the Paper[J]. Journal Name, 2024, 12(3): 100-112.
+  % 2. 网络期刊论文：
+  % \thesisbibitem{journal-ol} 主要责任者. 题名[J/OL]. 刊名, 出版年, 卷(期): 页码[引用日期]. URL. DOI:xxxx.
+  % 3. 图书（原“专著”）：
+  % \thesisbibitem{book} 主要责任者. 题名[M]. 出版地: 出版者, 出版年: 页码.
+  % 4. 译著 / 非第一版：
+  % \thesisbibitem{trans} 主要责任者. 题名[M]. 译者, 译. 2版. 出版地: 出版者, 出版年: 页码.
+  % 5. 图书析出文献：
+  % \thesisbibitem{inbook} 析出文献责任者. 析出文献题名[M]//图书责任者. 图书题名. 出版地: 出版者, 出版年: 页码.
+  % 6. 学位论文（城市: 授予单位，不写省份、硕/博及导师姓名）：
+  % \thesisbibitem{degree} 主要责任者. 题名[D]. 城市: 授予单位, 出版年: 页码.
+  % 7. 会议论文：
+  % \thesisbibitem{conf} 主要责任者. 题名[C]//会议名称, 年份: 页码.
+  % 8. 报纸：
+  % \thesisbibitem{news} 主要责任者. 题名[N]. 报纸名, 出版日期(版次).
+  % 9. 专利（写专利申请人，不写发明人）：
+  % \thesisbibitem{patent} 申请人. 题名: 专利号[P]. 公告日期.
+  % 10. 网页 / 网站：
+  % \thesisbibitem{web} 责任者. 题名[EB/OL]. [引用日期]. URL.
+  % 11. 预印本（GB/T 7714—2025 新增）：
+  % \thesisbibitem{preprint} 主要责任者. 题名[PP/OL]. 平台(创建日期)[引用日期]. URL. 永久标识符.
+  % 12. 数据集（GB/T 7714—2025 新增）：
+  % \thesisbibitem{dataset} 主要责任者. 题名[DS/OL]. 版本. 发布机构(创建日期)[引用日期]. URL. 永久标识符.
 \end{thesisbibliography}

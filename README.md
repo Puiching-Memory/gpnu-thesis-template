@@ -1,71 +1,90 @@
-# 广东技术师范大学本科毕业设计（论文）LaTeX 模板
+# 广东技术师范大学本科毕业论文（设计）LaTeX 模板
 
-这是依据所提供的 `4.毕业论文（设计）相关表格.zip` 制作的非官方模板。默认适用于电子与信息学院等理工科论文；另提供文经管法类编号选项。正文、图表、目录、页眉和页码由模板统一排版。
+这是一个**按毕业年份区分格式规范**的广东技术师范大学本科毕业论文（设计）非官方 LaTeX 模板，支持 **2027 届起执行的新版规范（2026 年版）** 与 **2024–2026 届沿用的旧版规范（2019 版手册）** 一键切换，并内置理工/外语类与文经管法类排版、论文/设计模式、双导师封面以及校级抽检盲审匿名模式。
+
+## 支持的年份与类选项
+
+在 `main.tex` 中通过 `\documentclass[...]{gpnu-thesis}` 指定届别与排版选项（默认 `year=2027,thesis,stem`）：
+
+```tex
+% 2027 届本科毕业论文（理工/外语类，默认）
+\documentclass[year=2027,thesis,stem]{gpnu-thesis}
+
+% 2027 届本科毕业设计（理工类；封面与偶数页眉自动改为“本科毕业设计”，不留括号）
+\documentclass[year=2027,design,stem]{gpnu-thesis}
+
+% 2027 届本科毕业论文（文经管法类）
+\documentclass[year=2027,thesis,arts]{gpnu-thesis}
+
+% 2027 届校级抽检盲审送审版（隐去封面个人信息与致谢）
+\documentclass[year=2027,thesis,stem,blind]{gpnu-thesis}
+
+% 2026 届及以前（2019 版手册，适用于 2024–2026 届）
+\documentclass[year=2026,stem]{gpnu-thesis}
+```
+
+| 选项 | 可选值 | 说明 |
+| --- | --- | --- |
+| `year` | `2027`（默认）、`2026`、`2025`、`2024` | 自动加载 `specs/gpnu-spec-<year>.def`（2024/2025 届沿用 2026 模块）；详细差异见 [docs/年份格式差异总览.md](docs/年份格式差异总览.md) |
+| `type` | `thesis`（默认）、`design` | 2027 届新版要求封面与偶数页眉据实选择“本科毕业论文”或“本科毕业设计”，不保留括号 |
+| 学科类别 | `stem`（默认）、`arts` | 理工/外语类数字编号（`1 / 1.1 / 1.1.1 / 1.1.1.1`）或文经管法类中文编号（`一、 / （一） / 1.`） |
+| `blind` | 开关项 | 校级抽检匿名模式：清空封面学院/专业/姓名/学号/导师与 PDF 作者、保留空白声明页、自动隐藏致谢；正文可用 `\blindhide[替代]{原文}` |
+| `draftfonts` | 开关项 | 缺少宋体/黑体/Times New Roman 时采用 Fandol 与 TeX Gyre Termes 草稿编译（**正式提交务必移除**） |
+| `duplexblank` | 开关项 | 仅 2027 模式按需启用：若需整本双面打印，在正文前自动补一页空白页对齐纸张正面 |
+
+> **如何开始使用**：点击仓库右上角 **Use this template** 创建自己的**私有仓库**（推荐，避免论文公开），或直接下载 Releases 压缩包。
 
 ## 三步开始
 
-1. 解压本模板到自己的论文目录，修改 `thesis-info.tex` 中的题目、院别、专业、姓名、学号、指导教师和日期。
-2. 填写 `frontmatter/abstract-cn.tex`、`frontmatter/abstract-en.tex` 和 `chapters/` 中的章节，修改 `backmatter/` 中的参考文献、致谢、附录。所有【待填写】、英文方括号提示及排版示例均应替换。
-3. 用 **XeLaTeX** 编译 `main.tex`。优先运行 `latexmk -xelatex main.tex`；Windows 也可右键通过 PowerShell 运行 `build.ps1`，或在模板目录执行 `powershell -ExecutionPolicy Bypass -File .\build.ps1`。macOS/Linux 执行 `sh build.sh`。编译结果为 `main.pdf`，随包附有已编译的示例。
+1. 在 `main.tex` 第 12 行按届别、论文/设计类型和学科类别调整 `\documentclass[...]{gpnu-thesis}`，并修改 `thesis-info.tex` 中的题目、学院全称、专业全称、姓名、学号、指导教师（双导师可启用 `supervisor-ext`）和日期。
+2. 填写 `frontmatter/abstract-cn.tex`、`frontmatter/abstract-en.tex`、`chapters/` 中的章节，以及 `backmatter/` 中的参考文献、致谢与附录。写作声明与使用授权说明（`frontmatter/declaration.tex`）会按所选年份自动套用学校对应届别的统一原文，无需手动改写。
+3. 使用 **XeLaTeX** 编译 `main.tex`：
+   - 推荐运行 `latexmk -xelatex main.tex`；
+   - Windows 可执行 `powershell -ExecutionPolicy Bypass -File .\build.ps1`；
+   - macOS/Linux 可执行 `sh build.sh`；
+   - 在线平台（如 Overleaf）请将编译器设为 **XeLaTeX**、主文件设为 `main.tex`。
 
-建议使用包含中文支持的完整 TeX Live 或 MiKTeX。使用其他精简安装时，按编译日志补装依赖。本模板需要 ctex、fontspec、geometry、setspace、graphicx、amsmath、amssymb、booktabs、array、longtable、caption、enumitem、footmisc、fancyhdr、hyperref、bookmark、etoolbox。无需 BibTeX 或 Biber。
+建议使用包含完整中文支持的 TeX Live 或 MiKTeX（或 Tectonic 0.15+）。所需宏包：`ctex`、`fontspec`、`kvoptions`、`etoolbox`、`keyval`、`geometry`、`setspace`、`graphicx`、`amsmath`、`amssymb`、`booktabs`、`array`、`longtable`、`caption`、`enumitem`、`footmisc`、`fancyhdr`、`hyperref`、`bookmark`。无需 BibTeX 或 Biber。
 
-## 字体与在线编辑
+## 字体要求
 
-正式输出需要系统中安装可合法使用的 **宋体（SimSun）、黑体（SimHei）、Times New Roman**。Windows 通常已有这些字体；缺少字体时模板会明确报错。模板不分发商业字体。
+正式输出需要系统中安装可合法使用的 **宋体（SimSun）、黑体（SimHei）、Times New Roman**（Windows 通常自带；本模板不分发商业字体）。缺少字体时编译会明确报错；编写草稿阶段可临时加上 `draftfonts`，正式提交前务必回到具备上述字体的环境并去掉 `draftfonts` 重新编译。
 
-若在线平台或 macOS/Linux 暂无这些字体，可把 `main.tex` 第四行改为 `\documentclass[stem,draftfonts]{gpnu-thesis}`，采用 Fandol 和 TeX Gyre Termes 进行草稿编写。**草稿替代字体不满足手册指定字体要求**，正式提交应回到具备所需字体的环境，去掉 `draftfonts` 后重新编译。在线平台选择 XeLaTeX 和 `main.tex` 为主文件。
+## 目录结构
 
-## 文件在哪里
-
-| 文件 | 用途 |
+| 路径 | 用途 |
 | --- | --- |
-| `main.tex` | 装订顺序、增删章节、选择学科类型 |
-| `thesis-info.tex` | 封面与题目信息 |
-| `frontmatter/` | 写作声明及授权、中英文摘要 |
-| `chapters/` | 论文正文，按需新增章节 |
-| `backmatter/references.tex` | 参考文献及格式提示 |
-| `backmatter/acknowledgements.tex` | 致谢 |
-| `backmatter/appendix-*.tex` | 可选附录 |
-| `supplementary/translation.tex` | 外文资料译文填写骨架，按学院归档安排使用 |
-| `figures/` | 放置自己的 PDF、PNG、JPG 图片 |
-| `gpnu-thesis.cls` | 集中管理版式，一般无需修改 |
-| `docs/要求对照与提交检查.md` | 原始依据、实现说明和提交前检查 |
-| `docs/原始依据/` | 所提供压缩包中的手册、Word 示例和管理办法 |
-| `docs/编译验证.md` | 本次实际编译与检查记录 |
+| `main.tex` | 选择届别与选项、组织论文装订顺序 |
+| `thesis-info.tex` | 封面、页眉与双导师/密级等元数据 |
+| `gpnu-thesis.cls` | 核心类文件：选项解析、字体加载与通用接口 |
+| `specs/gpnu-spec-2027.def` | 2027 届起（2026 年新版《撰写规范与编排要求》）独立版式模块 |
+| `specs/gpnu-spec-2026.def` | 2024–2026 届（2019 版《毕业设计（论文）手册》）独立版式模块 |
+| `frontmatter/` | 声明授权入口（按年自动渲染）、中英文摘要 |
+| `chapters/` | 论文正文各章示例 |
+| `backmatter/` | 参考文献（GB/T 7714—2025 示范）、致谢、可选附录 |
+| `assets/` | 2027 新版与 2026 旧版校徽校名图片 |
+| `supplementary/` | 外文资料译文填写骨架（按学院要求归档） |
+| `docs/年份格式差异总览.md` | 2024–2027 届全部排版与政策差异及新增年份扩展方法 |
+| `docs/specs/<年份>/` | 各届《要求对照与提交检查.md》与学校官方原始依据文件 |
+| `docs/编译验证.md` | 多年份、多模式实测编译与 PDF 校验记录 |
 
-## 写作示例
+## 常用写作命令
 
-新增一章：创建 `chapters/05-your-topic.tex`，写入 `\chapter{章节名称}`，然后在 `main.tex` 的参考文献之前增加 `\input{chapters/05-your-topic}`。使用 `\section`、`\subsection` 生成二、三级标题；不要手动键入章节编号。
+- **多级标题**：使用 `\chapter`、`\section`、`\subsection` 自动编号；2027 届理工类第四层支持直接使用 `\subsubsection{...}`（生成 `1.1.1.1`，不进目录），也兼容 `fourthlevel` / `fifthlevel` 环境。
+- **图表与公式**：图注用 `\figurenote{...}`（置于 `\caption` 之上），表注用 `\tablenote{...}`；2027 届三线表自动采用规范线宽（顶/底线 1.5 磅、栏目线 0.75 磅），附录图表公式自动按 `图 A.1`、`表 A.1`、`式 (A.1)` 带点编号（2026 模式保持无点编号）。
+- **参考文献引用**：
+  - 单篇引用：`\thesiscite{gbt7714}` → `^[1]`
+  - 多篇引用：`\thesiscite{gbt7714,gbt7713}` → `^[1,2]`
+  - 连续区间：`\thesisciterange{k1}{k3}` → `^[1-3]`
+  - 带页码引用（GB/T 7714—2025 直接引文要求）：`\thesiscite[15-18]{gbt7714}` → `^[1]15-18`
+- **盲审匿名脱敏**：启用 `blind` 选项后，封面与致谢自动脱敏；正文中涉及个人或指导教师姓名处可写作 `\blindhide[某某]{张三}`。
 
-插图：
+## 打印、查重与提交提醒
 
-```tex
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=.8\textwidth]{figures/your-figure.pdf}
-  \caption{不带句末标点的图名}\label{fig:your-figure}
-\end{figure}
-```
+- **打印方式**：
+  - **2027 届（`year=2027`）**：A4 纵向、100% 实际大小，**前置部分（封面、声明、中英文摘要、目录）单面打印，正文至附录双面长边翻转打印**。模板默认不在正文前插入空白页，既方便分两段打印，也避免知网 PDF 终稿出现多余空白页；若需整本双面打印，添加 `duplexblank` 选项即可。
+  - **2026 届及以前（`year=2026`）**：A4 纵向、整本双面长边翻转打印，正文前按需自动补空白页对齐正面。
+- **签名与查重/AIGC**：声明与授权页打印后须由作者与导师用**黑色签字笔**手写签名；2027 届起全员须同时通过重复率检测（< 30%，优秀论文 ≤ 20%）与 AIGC 检测（AI 特征值 < 30%），依规使用 AI 工具须在研究方法或附录中如实披露。
+- **版本更新说明**：通过 GitHub 模板创建的私有仓库不会自动同步上游更新；若后续修复了 `.cls` 或新增了年份规范，只需从 Releases 下载最新 `gpnu-thesis.cls` 与 `specs/` 覆盖即可。
 
-正文引用写作 `图\ref{fig:your-figure}`；公式引用使用 `式\eqref{eq:your-equation}`。示例章节包含表格、公式、页末注和附录用法。图注放在图题之上，表注放在表下。复杂长表可以使用 longtable，但应自行设置重复表头与续表说明，不能直接把跨页表格放入普通 table 环境。
-
-参考文献采用手册明确指定的 **GB/T 7714-2005** 著录方式，保留可直接填写的列表，避免自动切换到另一年份的标准。在 `backmatter/references.tex` 添加 `\thesisbibitem{mykey} 作者. 文献题名[J]. ... .`，正文写 `\thesiscite{mykey}`，会生成带方括号的上标引用。每个键唯一，条目顺序按正文首次引用顺序手动维护。模板仅给出一个真实标准条目演示，**未达到参考文献数量要求**；其他注释只是填写结构，不是真实文献。
-
-特殊字符使用 `\%`、`\_`、`\&`、`\#`；不要使用连续空格调整版式。图片文件名建议使用英文字母、数字和连字符。所有源文件保存为 UTF-8。
-
-## 文科格式
-
-文经管法类将 `main.tex` 的 `stem` 改为 `arts`。一至三级编号改为“一、”“（一）”“1”，一级标题居中，正文换章不强制换页；四、五层列表分别使用“（1）”“1）”。参考文献、致谢与附录仍另页开始。理工科保留默认 `stem`，一至三级编号为“1”“1.1”“1.1.1”，一级标题顶格，每章另页。两种类型都不强制每章从奇数页开始。
-
-## 打印与提交
-
-使用 A4 纵向、双面长边翻转、实际大小（100%），不要“适合页面”缩放。模板已设置镜像页边距，打印机不要再镜像一次。封面、声明、中英文摘要和目录不显示论文页码，绪论起从 1 连续编号到附录。正文前必要时插入一张无页眉页码的空白页，使正文第 1 页位于正面，并保持奇偶页眉与装订方向一致。
-
-写作声明和授权说明请按原文打印后手写签名，使用黑色或蓝黑色签字笔；日期可写答辩日期。封面采用提供的 Word 示例字段与其中校名图片重排；长题目换行可能与 Word 不同，若学院要求使用原封面成品，请以原封面替换打印件并复核双面页序。
-
-中文摘要须写 300–500 字。理工科正文约 8000 字，文科约 10000 字；参考文献普通论文不少于 10 篇、优秀论文不少于 20 篇。管理办法还要求阅读 2–3 篇外文资料、完成 3000 汉字以上译文，并在答辩前将论文、译文和外文原文一并上交。译文和外文原文的合订位置及电子提交方式按学院要求办理；填写骨架与合并方法见 supplementary/README.md。
-
-论文模板不替代任务书、开题报告、中期检查、指导记录、答辩记录及成绩评定表；这些是另行归档的原始表格。也不要把手册末尾《本科优秀毕业设计（论文）选集》的短稿排版要求用于完整学位论文。
-
-本模板基于此次提供的材料，不代表学校已经审定或后续通知不会变化。提交前请按 `docs/要求对照与提交检查.md` 逐项检查，并以学院本届明确要求为准。
+本模板为非官方实现，提交前请对照对应年份的 `docs/specs/<年份>/要求对照与提交检查.md` 逐项核验，并以所在学院本届备案细则为准。

@@ -1,81 +1,66 @@
 {
-  "main": {
-    "pages": 14,
-    "fonts": [
-      "CMEX10",
-      "CMMI12",
-      "CMMI8",
-      "CMR12",
-      "CMR6",
-      "CMR8",
-      "CMSY10",
-      "LMMono12-Regular-Identity-H",
-      "SFRM0600",
-      "SFRM0800",
-      "SimHei",
-      "SimSun",
-      "TimesNewRomanPS-BoldMT",
-      "TimesNewRomanPSMT"
-    ],
-    "all_fonts_embedded": true,
-    "warnings": 0
-  },
-  "validation-arts": {
-    "pages": 13,
-    "fonts": [
-      "CMEX10",
-      "CMMI12",
-      "CMMI8",
-      "CMR12",
-      "CMR6",
-      "CMR8",
-      "CMSY10",
-      "LMMono12-Regular-Identity-H",
-      "SFRM0600",
-      "SFRM0800",
-      "SimHei",
-      "SimSun",
-      "TimesNewRomanPS-BoldMT",
-      "TimesNewRomanPSMT"
-    ],
-    "all_fonts_embedded": true,
-    "warnings": 0
-  },
-  "validation-draft": {
-    "pages": 14,
-    "fonts": [
-      "CMEX10",
-      "CMMI12",
-      "CMMI8",
-      "CMR12",
-      "CMR6",
-      "CMR8",
-      "CMSY10",
-      "FandolHei-Bold-Identity-H",
-      "FandolHei-Regular-Identity-H",
-      "FandolSong-Regular-Identity-H",
-      "LMMono12-Regular-Identity-H",
-      "SFRM0600",
-      "SFRM0800",
-      "TeXGyreTermes-Bold-Identity-H",
-      "TeXGyreTermes-Regular-Identity-H"
-    ],
-    "all_fonts_embedded": true,
-    "warnings": 5
-  },
-  "validation-stress": {
-    "pages": 5,
-    "fonts": [
-      "CMR6",
-      "CMR8",
-      "SFRM0600",
-      "SFRM0800",
-      "SimHei",
-      "SimSun",
-      "TimesNewRomanPS-BoldMT",
-      "TimesNewRomanPSMT"
-    ],
-    "all_fonts_embedded": true,
-    "warnings": 0
+  "verified_date": "2026-12-15",
+  "engine": "Tectonic 0.15.0 (XeTeX/LaTeX, tlextras-2022.0r0)",
+  "variants": {
+    "2027-thesis-stem (main.pdf)": {
+      "options": "year=2027,thesis,stem",
+      "pages": 14,
+      "warnings": 0,
+      "frontmatter_roman_pages": ["I", "II", "III", "IV"],
+      "mainmatter_pages": "1-9",
+      "header_rule": true,
+      "even_header": "广东技术师范大学本科毕业论文"
+    },
+    "2027-thesis-arts (docs/文科示例.pdf)": {
+      "options": "year=2027,thesis,arts",
+      "pages": 14,
+      "warnings": 0,
+      "frontmatter_roman_pages": ["I", "II", "III", "IV"],
+      "mainmatter_pages": "1-9"
+    },
+    "2027-design-stem": {
+      "options": "year=2027,design,stem",
+      "pages": 14,
+      "warnings": 0,
+      "even_header": "广东技术师范大学本科毕业设计",
+      "tested_extras": ["supervisor-ext", "secret-level"]
+    },
+    "2027-blind": {
+      "options": "year=2027,thesis,stem,blind",
+      "pages": 13,
+      "warnings": 0,
+      "acknowledgements_omitted": true,
+      "cover_anonymized": true
+    },
+    "2027-duplexblank": {
+      "options": "year=2027,thesis,stem,duplexblank",
+      "pages": 15,
+      "warnings": 0,
+      "blank_page_before_mainmatter": 6
+    },
+    "2027-draftfonts": {
+      "options": "year=2027,thesis,stem,draftfonts",
+      "pages": 14,
+      "warnings": 5,
+      "note": "1 explicit DRAFT FONTS class warning + 4 Fandol fontspec Script notices; 0 layout warnings"
+    },
+    "2026-stem": {
+      "options": "year=2026,stem",
+      "pages": 15,
+      "warnings": 0,
+      "header_rule": false,
+      "even_header": "广东技术师范大学本科毕业设计（论文）"
+    },
+    "2026-arts": {
+      "options": "year=2026,arts",
+      "pages": 13,
+      "warnings": 0
+    },
+    "2025-stem": {
+      "options": "year=2025,stem",
+      "pages": 15,
+      "warnings": 0,
+      "mapped_spec": "specs/gpnu-spec-2026.def"
+    }
   }
 }
